@@ -1,0 +1,331 @@
+/* ================================================================
+   Bilingual Moderation System — Dark Editorial Theme
+   No emojis. Serif headlines. Quiet surfaces. Amber accent.
+   ================================================================ */
+
+:root {
+    --bg:        #0B0F14;
+    --surface:   #121821;
+    --surface-2: #18202B;
+    --border:    #232D3A;
+    --text:      #E6EAF0;
+    --muted:     #8A97A8;
+    --accent:    #C9A227;
+    --accent-2:  #E0B93A;
+    --green:     #3F8F6B;
+    --orange:    #C9832B;
+    --red:       #C0392B;
+}
+
+/* ---------- Base ---------- */
+.stApp {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* Serif for all headings — editorial feel */
+h1, h2, h3, h4 {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--text) !important;
+    letter-spacing: -0.015em;
+}
+
+h1 { font-size: 2rem; font-weight: 600; margin-bottom: 0.25rem; }
+h2 { font-size: 1.4rem; font-weight: 500; }
+h3 { font-size: 1.1rem; font-weight: 500; }
+
+p, .stMarkdown, label {
+    color: var(--text);
+    line-height: 1.55;
+}
+
+/* ---------- Sidebar ---------- */
+section[data-testid="stSidebar"] {
+    background: #0D1218;
+    border-right: 1px solid var(--border);
+}
+
+section[data-testid="stSidebar"] * {
+    color: var(--text) !important;
+}
+
+/* Hide Streamlit's default radio circles, style labels as nav items */
+section[data-testid="stSidebar"] .stRadio > div {
+    gap: 2px;
+}
+
+section[data-testid="stSidebar"] .stRadio > div > label {
+    padding: 9px 14px;
+    border-radius: 6px;
+    margin-bottom: 1px;
+    transition: background 0.12s ease;
+    cursor: pointer;
+    display: block;
+    border-left: 2px solid transparent;
+    font-size: 0.93rem;
+}
+
+section[data-testid="stSidebar"] .stRadio > div > label:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+section[data-testid="stSidebar"] .stRadio > div > label[data-checked="true"] {
+    background: rgba(201, 162, 39, 0.10);
+    border-left-color: var(--accent);
+    color: var(--accent) !important;
+}
+
+section[data-testid="stSidebar"] .stRadio input {
+    display: none;
+}
+
+/* ---------- Cards (bordered containers) ---------- */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: 10px !important;
+    border: 1px solid var(--border) !important;
+    background: var(--surface);
+    transition: border-color 0.15s ease;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    border-color: #2E3B4D !important;
+}
+
+/* ---------- Metrics ---------- */
+div[data-testid="stMetric"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+}
+
+div[data-testid="stMetricLabel"] {
+    font-size: 0.78rem !important;
+    color: var(--muted) !important;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+}
+
+div[data-testid="stMetricValue"] {
+    font-size: 1.9rem !important;
+    color: var(--text) !important;
+    font-weight: 600;
+    font-family: Georgia, serif;
+}
+
+/* ---------- Buttons ---------- */
+.stButton > button {
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    transition: all 0.12s ease;
+}
+
+.stButton > button:hover {
+    border-color: #3A4A5E;
+    background: #1C2531;
+}
+
+.stButton > button[kind="primary"] {
+    background: var(--accent);
+    border: none;
+    color: #0B0F14;
+    font-weight: 600;
+}
+
+.stButton > button[kind="primary"]:hover {
+    background: var(--accent-2);
+}
+
+/* ---------- Inputs ---------- */
+.stTextArea textarea,
+.stTextInput input,
+.stSelectbox > div > div {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 6px !important;
+    color: var(--text) !important;
+    font-size: 0.93rem !important;
+}
+
+.stTextArea textarea:focus,
+.stTextInput input:focus {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 2px rgba(201, 162, 39, 0.12) !important;
+}
+
+/* ---------- Tabs ---------- */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.stTabs [data-baseweb="tab"] {
+    padding: 10px 18px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+}
+
+.stTabs [aria-selected="true"] {
+    color: var(--accent) !important;
+    border-bottom-color: var(--accent);
+    background: transparent;
+}
+
+/* ---------- Expanders ---------- */
+details {
+    border-radius: 8px !important;
+    border: 1px solid var(--border) !important;
+    background: var(--surface);
+}
+
+details summary {
+    font-size: 0.9rem;
+    color: var(--text);
+    padding: 10px 14px;
+}
+
+/* ---------- Alerts ---------- */
+.stAlert {
+    border-radius: 8px;
+    border-left-width: 3px;
+    font-size: 0.9rem;
+}
+
+/* ---------- Code blocks (copyable content) ---------- */
+.stCodeBlock {
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+/* ---------- Dividers ---------- */
+hr {
+    border-color: var(--border);
+    margin: 1.25rem 0;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2A3544; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3A4A5E; }
+
+/* ---------- Custom utility classes ---------- */
+.verdict-banner {
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 12px 0 20px 0;
+    border-left: 4px solid;
+}
+
+.verdict-supported   { background: rgba(63,143,107,0.10);  border-color: var(--green); }
+.verdict-suspicious  { background: rgba(201,131,43,0.10);  border-color: var(--orange); }
+.verdict-contradicted{ background: rgba(192,57,43,0.10);   border-color: var(--red); }
+.verdict-blocked     { background: rgba(192,57,43,0.14);   border-color: var(--red); }
+
+.verdict-label {
+    font-family: Georgia, serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.verdict-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.highlight-flag {
+    background: rgba(201,131,43,0.22);
+    border-bottom: 2px solid var(--orange);
+    padding: 1px 3px;
+    border-radius: 2px;
+}
+
+.highlight-contradiction {
+    background: rgba(192,57,43,0.22);
+    border-bottom: 2px solid var(--red);
+    padding: 1px 3px;
+    border-radius: 2px;
+}
+
+.source-chip {
+    display: inline-block;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3px 9px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin: 2px 4px 2px 0;
+}
+
+.news-headline {
+    font-family: Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--text);
+}
+/* ---------- Feature cards ---------- */
+.feature-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 20px;
+    height: 100%;
+    transition: transform 0.2s ease, border-color 0.2s ease,
+                box-shadow 0.2s ease;
+    cursor: default;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    border-color: #3A4A5E;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+.feature-title {
+    font-family: Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+.feature-desc {
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.55;
+}
+/* Feature card containers — hover lift */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    transition: transform 0.18s ease, border-color 0.18s ease,
+                box-shadow 0.18s ease;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    transform: translateY(-2px);
+    border-color: #3A4A5E !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.30);
+}
+
+/* The "Open →" buttons on the dashboard cards */
+div[data-testid="stVerticalBlockBorderWrapper"] .stButton > button {
+    background: transparent;
+    border: 1px solid #2E3B4D;
+    color: #C9A227;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"] .stButton > button:hover {
+    background: rgba(201, 162, 39, 0.08);
+    border-color: #C9A227;
+}
