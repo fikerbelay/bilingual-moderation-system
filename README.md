@@ -77,7 +77,7 @@ You should see something like `SWI-Prolog version 9.x.x` or `11.x.x`.
 
 ```
 git clone <repository-url>
-cd bilingual_moderation_system
+cd bilingual-moderation-system
 ```
 
 ### 3. Create a virtual environment and install Python dependencies
