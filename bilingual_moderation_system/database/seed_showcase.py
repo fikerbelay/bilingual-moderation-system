@@ -62,7 +62,7 @@ REAL_SEVERE = [
         "moderated_output": None,
     },
     {
-        "source_url": "https://www.bbc.com/amharic/news-2026-09-23-ethiopia-tigray",
+        "source_url": "https://www.bbc.com/amharic",
         "language": "amharic",
         "raw_content": (
             "ኢትዮጵያ ን 'ደጋዊ ኢድ ኣእታውነት' ተዓጊሳ ከምዝፀንሐት ፕረዚደንት ታየ ኣፅቀስላሰ ተዛሪቡ። "
@@ -74,7 +74,7 @@ REAL_SEVERE = [
         "moderated_output": None,
     },
     {
-        "source_url": "https://www.ena.et/web/amh/news/hate-speech-tigray",
+        "source_url": "https://www.ena.et/web/amh",
         "language": "amharic",
         "raw_content": (
             "በትግራይ ክልል የተሰማሩ ታጣቂዎች በአካባቢው ነዋሪዎች ላይ የግድያ ዘመቻ እያካሄዱ መሆኑ "
@@ -105,7 +105,7 @@ REAL_OFFENSIVE = [
         "moderated_output": None,
     },
     {
-        "source_url": "https://www.afp.com/en/news/trump-norway-shithouse-country-nobel",
+        "source_url": "https://www.nytimes.com/2026/10/25/us/politics/trump-norway-nobel.html",
         "language": "english",
         "raw_content": (
             "Trump blasts Norway over Nobel Peace Prize snub. US President "
@@ -136,7 +136,7 @@ REAL_OFFENSIVE = [
         "moderated_output": None,
     },
     {
-        "source_url": "https://www.bbc.com/amharic/news-2026-08-15-ethiopia-politics",
+        "source_url": "https://www.bbc.com/amharic",
         "language": "amharic",
         "raw_content": (
             "የኢትዮጵያ ፖለቲካ ትንታኔ፡ አንዳንድ የፖለቲካ ተቃዋሚዎች ሞኝ እና ወራዳ ተብለው "
@@ -183,7 +183,7 @@ REAL_FAKE = [
         "moderated_output": None,
     },
     {
-        "source_url": "https://www.ena.et/web/amh/news/fake-election-rumor",
+        "source_url": "https://www.ena.et/web/amh",
         "language": "amharic",
         "raw_content": (
             "በማህበራዊ ሚዲያ ላይ የተሰራጨው ወሬ ሀሰት ነው። የኢትዮጵያ ምርጫ ቦርድ በቀጣዩ ወር "
@@ -195,7 +195,7 @@ REAL_FAKE = [
         "moderated_output": None,
     },
     {
-        "source_url": "https://www.bbc.com/amharic/news-2026-11-20-fake-news",
+        "source_url": "https://www.bbc.com/amharic",
         "language": "amharic",
         "raw_content": (
             "ሐሰት ወሬ፡ አበበ ሞቷል ተብሎ በማህበራዊ ሚዲያ ተሰራጭቷል። ነገር ግን አበበ በህይወት "
@@ -237,7 +237,7 @@ REAL_SUSPICIOUS = [
         "moderated_output": None,
     },
     {
-        "source_url": "https://www.ena.et/web/amh/news/clickbait-urgent",
+        "source_url": "https://www.ena.et/web/amh",
         "language": "amharic",
         "raw_content": (
             "አስቸኳይ ወሬ! ሳይጠፋሼር! አስደንጋጭ ወሬ — የማይታመን ነገር ተፈጥሯል። ይህንን "
@@ -273,7 +273,7 @@ def _build_templates():
         )
     for i in range(15):
         add(
-            f"https://www.bbc.com/amharic/news-2026-09-23-ethiopia-tigray?variant=sev_am_{i}",
+            f"https://www.bbc.com/amharic?variant=sev_am_{i}",
             "amharic",
             "ኢትዮጵያ ን 'ደጋዊ ኢድ ኣእታውነት' ተዓጊሳ ከምዝፀንሐት። እቶም ወራዳ ታጣቂዎች "
             "ህዝቡን ማጥፋት ጀምረዋል።",
@@ -290,7 +290,7 @@ def _build_templates():
         )
     for i in range(15):
         add(
-            f"https://www.bbc.com/amharic/news-2026-08-15-ethiopia-politics?variant=off_am_{i}",
+            f"https://www.bbc.com/amharic?variant=off_am_{i}",
             "amharic",
             "የኢትዮጵያ ፖለቲካ ትንታኔ፡ አንዳንድ የፖለቲካ ተቃዋሚዎች ሞኝ እና ወራዳ ተብለው "
             "ይጠራሉ። አንዳንድ ተጠቃሚዎች ተቃዋሚዎችን አህያ እና እብድ በማለት ይሰድባሉ።",
@@ -308,7 +308,7 @@ def _build_templates():
         )
     for i in range(10):
         add(
-            f"https://www.ena.et/web/amh/news/fake-election-rumor?variant=fake_am_{i}",
+            f"https://www.ena.et/web/amh?variant=fake_am_{i}",
             "amharic",
             "በማህበራዊ ሚዲያ ላይ የተሰራጨው ወሬ ሀሰት ነው። የኢትዮጵያ ምርጫ ቦርድ "
             "ምርጫ አይካሄድም የሚለው ወሬ ምንም መሠረት የለውም።",
@@ -325,7 +325,7 @@ def _build_templates():
         )
     for i in range(5):
         add(
-            f"https://www.ena.et/web/amh/news/clickbait-urgent?variant=sus_am_{i}",
+            f"https://www.ena.et/web/amh?variant=sus_am_{i}",
             "amharic",
             "አስቸኳይ ወሬ! ሳይጠፋሼር! አስደንጋጭ ወሬ — የማይታመን ነገር ተፈጥሯል። "
             "ይህንን ወሬ ከመጥፋቱ በፊት ሼር ያድርጉ።",
@@ -351,10 +351,10 @@ SHOWCASE_FACTS = [
      "source_url": "https://www.bbc.com/news/topics/cwlw3xz047jt"},
     {"language": "amharic", "subject": "አበበ", "attribute": "status",
      "status_value": "በህይወት",
-     "source_url": "https://www.ena.et/web/amh/news"},
+     "source_url": "https://www.ena.et/web/amh"},
     {"language": "amharic", "subject": "ምርጫ", "attribute": "status",
      "status_value": "ተካሂዷል",
-     "source_url": "https://www.ena.et/web/amh/news/fake-election-rumor"},
+     "source_url": "https://www.ena.et/web/amh"},
 ]
 
 
